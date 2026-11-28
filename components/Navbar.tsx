@@ -1,104 +1,163 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Command, MessageCircle } from 'lucide-react';
+
+interface NavbarProps {
+  onOpenCommandPalette?: () => void;
+  onOpenWhatsApp?: () => void;
+}
 
 const NAV_ITEMS = [
-  { name: 'Home', path: '/' },
-  { name: 'Work Experience', path: '/about' },
   { name: 'Projects', path: '/projects' },
-  { name: 'About Me', path: '/skills' },
-  { name: 'Certifications', path: '/Resources' },
+  { name: 'Experience', path: '/about' },
+  { name: 'Certifications', path: '/resources' },
+  { name: 'Skills', path: '/skills' },
   { name: 'Contact', path: '/contact' },
 ];
 
-const Navbar: React.FC = () => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette, onOpenWhatsApp }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const closeMenu = () => setIsOpen(false);
 
-  const navClass = `fixed w-full top-0 z-50 transition-all duration-300 ${isScrolled
-    ? 'dark:bg-dark-bg/90 bg-white/90 shadow-lg backdrop-blur-md py-2'
-    : 'bg-transparent py-4'
-    }`;
-
   return (
-    <nav className={navClass}>
-      <div className="px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center">
-          <Link to="/" className="flex-shrink-0 flex items-center gap-3 group">
-            <div className="relative w-10 h-10 md:w-12 md:h-12 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-dark-card p-1 transition-transform group-hover:scale-105">
-              <img
-                src="/images/website-logo.jpg"
-                alt="YB Logo"
-                className="w-full h-full object-contain"
-              />
-            </div>
-            <span className="font-display font-bold text-lg tracking-tight hidden sm:block group-hover:text-primary transition-colors">
-              Youssef Bassiouny
-            </span>
-          </Link>
+    <header className="fixed w-full top-0 z-40 h-16 bg-[#070B14]/80 backdrop-blur-md border-b border-white/[0.05] transition-colors duration-200">
+      <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        {/* Brand Logo */}
+        <Link
+          to="/"
+          onClick={closeMenu}
+          className="flex-shrink-0 flex items-center gap-2.5 group min-h-[44px]"
+          aria-label="Youssef Bassiouny Home"
+        >
+          <div className="relative w-9 h-9 overflow-hidden rounded-lg border border-white/[0.08] bg-[#0B1120] p-0.5 transition-colors duration-200 group-hover:border-[#06B6D4]">
+            <img
+              src="/images/website-logo.jpg"
+              alt="Youssef Bassiouny Logo"
+              className="w-full h-full object-contain rounded"
+              onError={(e) => {
+                (e.target as HTMLImageElement).src = '/images/formal-photo.jpg';
+              }}
+            />
+          </div>
+          <span className="font-bold text-sm sm:text-base tracking-tight text-[#F8FAFC] group-hover:text-[#22D3EE] transition-colors duration-200">
+            Youssef Bassiouny
+          </span>
+        </Link>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8">
-            {NAV_ITEMS.map((item) => (
+        {/* Desktop 4-Link Navigation */}
+        <nav className="hidden md:flex items-center gap-6" aria-label="Primary Navigation">
+          {NAV_ITEMS.map((item) => {
+            const isActive = location.pathname.toLowerCase() === item.path.toLowerCase();
+            return (
               <Link
                 key={item.name}
                 to={item.path}
-                className={`text-sm font-medium transition-colors relative group ${location.pathname === item.path
-                  ? 'text-primary'
-                  : 'text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary'
-                  }`}
+                className={`text-xs font-mono tracking-wide transition-colors duration-200 py-2 relative ${
+                  isActive ? 'text-[#22D3EE] font-semibold' : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                }`}
               >
                 {item.name}
-                <span className={`absolute -bottom-1 left-0 h-0.5 bg-primary transition-all duration-300 ${location.pathname === item.path ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
+                {isActive && (
+                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#06B6D4] rounded-full" />
+                )}
               </Link>
-            ))}
-          </div>
+            );
+          })}
+        </nav>
 
-          {/* Mobile Toggle */}
-          <div className="md:hidden flex items-center gap-4">
+        {/* Right Actions: Ctrl+K Pill + WhatsApp Business CTA */}
+        <div className="hidden sm:flex items-center gap-2.5">
+          {onOpenCommandPalette && (
             <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-600 dark:text-gray-300 hover:text-primary focus:outline-none"
+              type="button"
+              onClick={onOpenCommandPalette}
+              aria-label="Open Command Palette (Ctrl+K)"
+              className="min-h-[38px] flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[#94A3B8] hover:text-[#F8FAFC] transition-colors duration-200 text-xs font-mono"
             >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
+              <Command size={13} className="text-[#06B6D4]" />
+              <kbd className="text-[11px] text-[#64748B]">Ctrl+K</kbd>
             </button>
-          </div>
+          )}
+
+          {onOpenWhatsApp && (
+            <button
+              type="button"
+              onClick={onOpenWhatsApp}
+              aria-label="Open WhatsApp Business Lead Drawer"
+              className="min-h-[38px] flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-semibold transition-colors duration-200"
+            >
+              <MessageCircle size={14} className="text-[#25D366]" />
+              <span>WhatsApp Business</span>
+            </button>
+          )}
+        </div>
+
+        {/* Mobile Controls (Min 44x44px tap targets) */}
+        <div className="flex md:hidden items-center gap-1.5">
+          {onOpenCommandPalette && (
+            <button
+              type="button"
+              onClick={onOpenCommandPalette}
+              aria-label="Open Command Palette"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-white/[0.04] border border-white/[0.08] text-[#22D3EE]"
+            >
+              <Command size={18} />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.05] focus:outline-none"
+            aria-label={isOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+          >
+            {isOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Drawer */}
       <div
-        className={`md:hidden absolute w-full bg-white dark:bg-dark-card transition-all duration-300 ease-in-out border-b border-gray-200 dark:border-dark-border shadow-xl ${isOpen ? 'max-h-screen opacity-100 py-4' : 'max-h-0 opacity-0 overflow-hidden'
-          }`}
+        className={`md:hidden absolute w-full bg-[#070B14]/95 border-b border-white/[0.08] backdrop-blur-xl transition-all duration-200 ease-out ${
+          isOpen ? 'max-h-screen opacity-100 py-4' : 'max-h-0 opacity-0 overflow-hidden'
+        }`}
       >
-        <div className="flex flex-col px-4 space-y-4">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.name}
-              to={item.path}
-              onClick={closeMenu}
-              className={`text-base font-medium block px-4 py-2 rounded-md transition-colors ${location.pathname === item.path
-                ? 'text-primary bg-primary/10'
-                : 'text-gray-600 dark:text-gray-300 hover:text-primary hover:bg-gray-100 dark:hover:bg-gray-800'
+        <div className="flex flex-col px-4 space-y-2">
+          {NAV_ITEMS.map((item) => {
+            const isActive = location.pathname.toLowerCase() === item.path.toLowerCase();
+            return (
+              <Link
+                key={item.name}
+                to={item.path}
+                onClick={closeMenu}
+                className={`min-h-[44px] flex items-center text-sm font-mono px-4 py-2.5 rounded-xl transition-colors duration-150 ${
+                  isActive
+                    ? 'text-[#22D3EE] bg-cyan-500/10 border border-cyan-500/25 font-semibold'
+                    : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.04]'
                 }`}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
+
+          {onOpenWhatsApp && (
+            <button
+              type="button"
+              onClick={() => {
+                closeMenu();
+                onOpenWhatsApp();
+              }}
+              className="min-h-[44px] w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#25D366] text-[#070B14] font-bold text-sm mt-2"
             >
-              {item.name}
-            </Link>
-          ))}
+              <MessageCircle size={16} />
+              <span>WhatsApp Business</span>
+            </button>
+          )}
         </div>
       </div>
-    </nav>
+    </header>
   );
 };
 

@@ -1,4 +1,4 @@
-import { Project, Experience, Education, Certificate, SkillCategory } from './types';
+import { Project, Experience, Education, Certificate, SkillCategory, FlagshipCaseStudy } from './types';
 import {
   Github, Linkedin, Mail, Phone, Terminal,
   Database, Cpu, Layout, Award
@@ -8,6 +8,7 @@ export const SOCIAL_LINKS = {
   email: "youssefbassiony113@gmail.com",
   phone: "+201001725166",
   whatsapp: "+201001725166",
+  whatsapp_url: "https://wa.me/201001725166?text=Hi%20Youssef%2C%20I%20just%20viewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project%20or%20opportunity.",
   linkedin: "https://www.linkedin.com/in/youssef-bassiony/",
   github: "https://github.com/youssef-113",
   kaggle: "https://www.kaggle.com/youssefbassiony",
@@ -20,13 +21,31 @@ export const SOCIAL_LINKS = {
 // Social Media Card Configuration for Contact Page
 export const SOCIAL_MEDIA_CARDS = [
   {
+    name: "WhatsApp Business",
+    url: "https://wa.me/201001725166?text=Hi%20Youssef%2C%20I%20just%20viewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project%20or%20opportunity.",
+    username: "+20 100 172 5166",
+    icon: "MessageCircle",
+    color: "from-green-600 to-green-700",
+    bgColor: "bg-emerald-500/10 border border-emerald-500/20 text-emerald-400",
+    description: "Instant chat & project discussions"
+  },
+  {
+    name: "Email Directly",
+    url: "mailto:youssefbassiony113@gmail.com",
+    username: "youssefbassiony113@gmail.com",
+    icon: "Mail",
+    color: "from-red-600 to-red-700",
+    bgColor: "bg-red-50 dark:bg-red-900/20",
+    description: "Official inquiries & proposals"
+  },
+  {
     name: "GitHub",
     url: "https://github.com/youssef-113",
     username: "@youssef-113",
     icon: "Github",
     color: "from-gray-700 to-gray-900",
     bgColor: "bg-gray-100 dark:bg-gray-800",
-    description: "Check out my code and projects"
+    description: "Check out my code & open source systems"
   },
   {
     name: "LinkedIn",
@@ -38,31 +57,13 @@ export const SOCIAL_MEDIA_CARDS = [
     description: "Connect professionally"
   },
   {
-    name: "WhatsApp",
-    url: "https://wa.me/201001725166",
-    username: "+20 100 172 5166",
-    icon: "MessageCircle",
-    color: "from-green-600 to-green-700",
-    bgColor: "bg-green-50 dark:bg-green-900/20",
-    description: "Send me a message"
-  },
-  {
-    name: "Gmail",
-    url: "mailto:youssefbassiony113@gmail.com",
-    username: "youssefbassiony113@gmail.com",
-    icon: "Mail",
-    color: "from-red-600 to-red-700",
-    bgColor: "bg-red-50 dark:bg-red-900/20",
-    description: "Email me directly"
-  },
-  {
     name: "Mostaql",
     url: "https://mostaql.com/u/youssefbassouny",
     username: "@youssefbassouny",
     icon: "Briefcase",
     color: "from-teal-600 to-teal-700",
     bgColor: "bg-teal-50 dark:bg-teal-900/20",
-    description: "Freelance projects"
+    description: "Freelance client reviews & verified contracts"
   },
   {
     name: "Kaggle",
@@ -71,7 +72,7 @@ export const SOCIAL_MEDIA_CARDS = [
     icon: "Database",
     color: "from-cyan-600 to-cyan-700",
     bgColor: "bg-cyan-50 dark:bg-cyan-900/20",
-    description: "Data science competitions"
+    description: "Data science notebooks & models"
   },
   {
     name: "LeetCode",
@@ -80,7 +81,7 @@ export const SOCIAL_MEDIA_CARDS = [
     icon: "Code",
     color: "from-orange-600 to-orange-700",
     bgColor: "bg-orange-50 dark:bg-orange-900/20",
-    description: "Coding challenges"
+    description: "Algorithmic problem solving"
   },
   {
     name: "Freelancer",
@@ -89,30 +90,235 @@ export const SOCIAL_MEDIA_CARDS = [
     icon: "UserCheck",
     color: "from-indigo-600 to-indigo-700",
     bgColor: "bg-indigo-50 dark:bg-indigo-900/20",
-    description: "Freelance platform"
+    description: "Global client engagements"
   }
 ];
 
 export const HERO_CONTENT = {
   name: "Youssef Bassiouny",
-  role: "RTM & Operations Data Analyst | Data Scientist | ML Engineer",
-  bio: "I build AI-powered and data-driven products, machine learning systems, and full-stack applications. I specialize in Python for ML/DL and Generative AI, data analytics with Power BI, and modern web technologies. I design reproducible ML pipelines, intelligent dashboards, and production-ready systems, including CRM, Odoo, and Shopify integrations to automate business workflows.",
-  image: "/images/formal-photo.jpg"
+  fullName: "Youssef Bassiony Abdallah",
+  headline: "Generative AI Engineer & Full-Stack Systems Builder",
+  role: "Generative AI Engineer & Full-Stack Systems Builder",
+  subheadline: "Building production multi-tenant SaaS platforms, RAG & multi-agent AI pipelines, and enterprise automation systems.",
+  bio: "Building production multi-tenant SaaS platforms, RAG & multi-agent AI pipelines, and enterprise automation systems. Specializing in autonomous agents with LangGraph, production FastAPI microservices, and modern Next.js/React full-stack architectures.",
+  image: "/images/formal-photo.jpg",
+  whatsapp_url: "https://wa.me/201001725166?text=Hi%20Youssef%2C%20I%20just%20viewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project%20or%20opportunity.",
+  github_url: "https://github.com/youssef-113",
+  email: "youssefbassiony113@gmail.com"
+};
+
+export const CREDIBILITY_ITEMS = [
+  {
+    company: "Outsourcing Skill",
+    role: "RTM & Operations Data Analyst",
+    badge: "Jun 2026 – Present",
+    detail: "VICIdial SLA compliance, automated KPI pipelines & executive BI dashboards",
+    icon: "Cpu"
+  },
+  {
+    company: "Genesis Solutions",
+    role: "Enterprise SaaS & CRM Builder",
+    badge: "Enterprise SaaS",
+    detail: "Multi-tenant CRM, bilingual RTL UX, automated pipeline engines",
+    icon: "Layers"
+  },
+  {
+    company: "Vmax",
+    role: "Data Scientist & ML Engineer",
+    badge: "US Client Work",
+    detail: "Full ML pipelines, predictive analytics & CRM intelligence",
+    icon: "Database"
+  },
+  {
+    company: "Hoven",
+    role: "AI Automation",
+    badge: "Saudi Enterprise",
+    detail: "Autonomous agent workflows, Odoo & e-commerce automation",
+    icon: "Cpu"
+  },
+  {
+    company: "Cloudjet LLC",
+    role: "Ex-Software Engineer",
+    badge: "1st Place Pitch Winner",
+    detail: "Award-winning software development & client pitch competition",
+    icon: "Award"
+  },
+  {
+    company: "Cairo University",
+    role: "B.Sc. Computer Science",
+    badge: "DEPI AI Graduate",
+    detail: "Faculty of Science • Ministry of CIT Data Science & AI Graduate",
+    icon: "GraduationCap"
+  }
+];
+
+export const FLAGSHIP_PROJECTS: FlagshipCaseStudy[] = [
+  {
+    id: "genesis-crm",
+    title: "Genesis CRM",
+    subtitle: "Enterprise Multi-Tenant Customer & Marketing Operating System",
+    summary: "Enterprise multi-tenant CRM with dark/light semantic tokens, bilingual Arabic/English RTL UX, PDF quote generation, pipeline deal-rotting alerts, visual workflow automation builder, and AI assistant copilot.",
+    problem: "Large organizations lose revenue through fragmented lead pipelines, missed follow-ups, and disconnected sales tools lacking multi-tenant security, localized Arabic/English workflows, and automated deal escalation.",
+    solution: "Engineered an enterprise-grade multi-tenant CRM with 7-role granular RBAC, automated deal-rotting alerts, visual drag-and-drop workflow automation, bilingual RTL/LTR layout, and an integrated AI copilot.",
+    business_impact: [
+      "Saved 45% of sales rep time through automated email workflows & deal-rotting alerts",
+      "Enabled frictionless bilingual operations with zero-compromise Arabic/English RTL UI",
+      "Unified multi-subsidiary enterprise pipelines with 7-role access control & PDF quoting",
+      "Delivered instant AI copilot intelligence for automated deal summarization & lead scoring"
+    ],
+    tech_stack: ["Next.js", "TypeScript", "Tailwind CSS v4", "PostgreSQL", "RBAC", "Workflow Engine", "AI Copilot", "Vercel"],
+    live_url: "https://crm-markting-genesis.vercel.app/",
+    embeddable: true,
+    video_url: "/images/gemini_generated_video_fa806867.mp4",
+    image_url: "/images/genesis-solutions/genesis-overview.jpg",
+    architecture_summary: "Next.js App (RTL/Theme) -> API & Auth (7-Role RBAC) -> PostgreSQL Multi-Tenant DB + Workflow Engine + AI Copilot",
+    architecture_flow: [
+      { label: "Next.js App (RTL/Theme)", subsystem: "Frontend Layer", description: "Bilingual Arabic/English RTL/LTR UX, dark/light semantic design tokens, responsive layout", tech: "Next.js + Tailwind v4" },
+      { label: "API & Auth (7-Role RBAC)", subsystem: "Security Gateway", description: "7-Role granular permissions, JWT session management, tenant isolation filters", tech: "TypeScript + REST API" },
+      { label: "PostgreSQL Multi-Tenant DB", subsystem: "Persistence Layer", description: "Tenant-partitioned relational models for leads, deals, quotes, and audit logs", tech: "PostgreSQL" },
+      { label: "Workflow Engine", subsystem: "Automation Core", description: "Visual trigger execution, automated deal-rotting escalation, background event scheduler", tech: "Async Worker Engine" },
+      { label: "AI Copilot", subsystem: "Intelligence Layer", description: "Deal velocity forecasting, automated quote drafting, and lead score reasoning", tech: "LLM + RAG" }
+    ]
+  },
+  {
+    id: "aceb",
+    title: "ACEB — AI Cybercrime Evidence Builder",
+    subtitle: "End-to-End Legal Evidence Analysis & Judicial Report Generation Platform",
+    summary: "End-to-end legal evidence analysis platform featuring OCR, Arabic NLP, Egyptian Law 175/2018 RAG retrieval, multi-agent verification, and automated legal report PDF generation.",
+    problem: "Legal teams and judicial investigators face massive backlogs analyzing unorganized digital evidence screenshots, chat logs, and PDFs against complex cybercrime statutes without structured legal citations or automated cross-verification.",
+    solution: "Built an automated legal intelligence pipeline: incoming digital evidence is processed with specialized Arabic OCR and NLP, indexed into ChromaDB for Law 175/2018 RAG matching, verified by LangGraph multi-agent consensus, and compiled into court-admissible PDF reports.",
+    business_impact: [
+      "Reduced digital evidence audit and legal precedent research time by over 80%",
+      "Guaranteed statutory precision by embedding Egyptian Cybercrime Law 175/2018 RAG retrieval",
+      "Minimized false allegations through dual-agent cross-verification consensus",
+      "Generated courtroom-admissible, tamper-evident legal intelligence PDF dossiers in seconds"
+    ],
+    tech_stack: ["FastAPI Microservices", "LangGraph", "ChromaDB", "OCR", "Arabic NLP", "Python", "ReportLab PDF"],
+    github_url: "https://github.com/youssef-113/ai-CyberCrime",
+    image_url: "/images/projects/aceb-preview.jpg",
+    architecture_summary: "Evidence Upload -> FastAPI Gateway -> OCR & Arabic NLP -> ChromaDB (Law 175/2018 RAG) -> LangGraph Multi-Agent Verifier -> Legal PDF Report",
+    architecture_flow: [
+      { label: "Evidence Upload", subsystem: "Ingestion Layer", description: "Multi-format digital proof intake (chat screenshots, PDF receipts, audit files)", tech: "FastAPI File Stream" },
+      { label: "FastAPI Gateway", subsystem: "Microservices Core", description: "Async task dispatching, metadata extraction, validation & virus scanning", tech: "FastAPI + Celery" },
+      { label: "OCR & Arabic NLP", subsystem: "Document Intelligence", description: "Arabic text extraction, normalization, entity tagging (names, IP, timestamps)", tech: "Tesseract OCR + Transformers" },
+      { label: "ChromaDB (Law 175/2018 RAG)", subsystem: "Vector Retrieval", description: "Semantic vector retrieval against Egyptian Cybercrime Law 175/2018 statutes", tech: "ChromaDB + Embeddings" },
+      { label: "LangGraph Multi-Agent Verifier", subsystem: "Verification Consensus", description: "Prosecution vs. Defense cross-agent reasoning & evidentiary fact checking", tech: "LangGraph + LLM" },
+      { label: "Legal PDF Report", subsystem: "Document Synthesis", description: "Automated court-ready evidence dossier with statutory article citations", tech: "PDF Engine" }
+    ]
+  },
+  {
+    id: "genpos",
+    title: "GenPOS",
+    subtitle: "High-Velocity Multi-Role Point-of-Sale & Kitchen Display System",
+    summary: "Multi-role Point-of-Sale and Kitchen Display System supporting real-time Cashier, Kitchen Staff, Store Manager, and Administrator workflows.",
+    problem: "Fast-casual restaurants and retail stores face order desynchronization, latency during peak rushes, and disconnected roles between front-of-house cashiers, cooks, and store inventory managers.",
+    solution: "Engineered an ultra-fast real-time POS and Kitchen Display System (KDS) with dedicated synchronized views for Cashiers (order intake), Kitchen Staff (status board), Store Managers (floor oversight), and Admins (revenue analytics).",
+    business_impact: [
+      "Reduced kitchen order fulfillment cycle times by 35% with real-time state sync",
+      "Prevented order loss during peak hours through optimistic offline-tolerant UI state",
+      "Provided instant live floor telemetry and ticket aging metrics to store managers",
+      "Streamlined cashier checkout velocity with keyboard shortcuts and instant receipt dispatch"
+    ],
+    tech_stack: ["React", "Next.js", "TypeScript", "Real-Time Role Workflows", "Tailwind CSS", "Zustand", "Vercel"],
+    embeddable: true,
+    live_url: "https://pos-genisis.vercel.app/",
+    github_url: "https://github.com/youssef-113",
+    image_url: "/images/projects/genpos.jpg",
+    architecture_summary: "Cashier POS Terminal -> Order Sync Engine -> Kitchen Display System (KDS) -> Manager & Admin Analytics",
+    architecture_flow: [
+      { label: "Cashier POS Terminal", subsystem: "Sales Interface", description: "Fast-tap item catalog, modifier picker, split billing & instant order firing", tech: "Next.js Client" },
+      { label: "Order Sync Engine", subsystem: "Real-Time Bus", description: "Low-latency WebSocket event dispatcher and queue manager for zero ticket drops", tech: "Event Hub / WebSocket" },
+      { label: "Kitchen Display System (KDS)", subsystem: "Kitchen Station", description: "Color-coded ticket aging, prep timer countdowns, and bump-bar completion state", tech: "Reactive KDS UI" },
+      { label: "Manager & Admin Analytics", subsystem: "Executive Cockpit", description: "Live revenue monitoring, table turnover rates, hourly rush forecasting & audits", tech: "BI Dashboard" }
+    ]
+  },
+  {
+    id: "docmind",
+    title: "DocMind",
+    subtitle: "High-Speed Document & Database Schema Intelligence Platform",
+    summary: "High-speed document and database schema intelligence platform capable of querying PDFs, spreadsheets, and SQL schemas via semantic search.",
+    problem: "Enterprise teams waste 12+ hours every week manually sifting through multi-thousand page technical manuals, complex spreadsheets, and undocumented database schemas to locate answers and write queries.",
+    solution: "Built a unified semantic intelligence platform: ingests unstructured PDFs, tabular spreadsheets, and relational schemas, indexes them into FAISS vector stores, and applies Llama 3.3 reasoning for cited answers and NL-to-SQL generation.",
+    business_impact: [
+      "85% reduction in manual document research time across complex enterprise dossiers",
+      "Automated schema-to-SQL generation, cutting developer query onboarding time in half",
+      "Enabled natural-language querying across financial CSVs and spreadsheets with zero SQL required",
+      "Maintained 100% cited provenance so all generated insights reference verifiable document chunks"
+    ],
+    tech_stack: ["FastAPI", "FAISS", "Llama 3.3", "Vector Search", "Python", "React", "Docker"],
+    github_url: "https://github.com/youssef-113/chat-with-pdf",
+    image_url: "/images/projects/docmind.png",
+    architecture_summary: "PDF / Sheet / Schema Ingestion -> Chunking & Embeddings -> FAISS Vector Index -> Llama 3.3 Reasoning -> Cited Insights",
+    architecture_flow: [
+      { label: "PDF / Sheet / Schema Ingestion", subsystem: "Multi-Modal Intake", description: "Streaming parser for multi-thousand page PDFs, CSV/Excel sheets, and DDL SQL schemas", tech: "PyPDF + Pandas" },
+      { label: "Chunking & Embeddings", subsystem: "Text Processing", description: "Context-aware semantic boundary chunking and dense vector embedding generation", tech: "HuggingFace Embeddings" },
+      { label: "FAISS Vector Index", subsystem: "Vector Retrieval", description: "High-speed in-memory similarity search with metadata filtering and cosine ranking", tech: "FAISS Store" },
+      { label: "Llama 3.3 Reasoning", subsystem: "Inference Engine", description: "Groq-accelerated Llama 3.3 reasoning with self-reflection and prompt validation", tech: "Llama 3.3 + Groq API" },
+      { label: "Cited Insights", subsystem: "Output Delivery", description: "Synthesized markdown answers with exact page citations and executable SQL queries", tech: "REST API + Streaming" }
+    ]
+  },
+  {
+    id: "yovy-island",
+    title: "Yovy Island (Yovy-nav)",
+    subtitle: "Glassmorphic Windows Desktop Dynamic Island Capsule & Productivity Hub",
+    summary: "Native-feel Windows desktop utility capsule unifying Music (Yovy Player), Yovy companion, Apps, File shelf, Downloads, Prayer times, Weather & system alerts, and Bluetooth/audio controls in one top-screen glass capsule.",
+    problem: "Windows users have to juggle fragmented taskbar trays, file explorers, media overlays, and settings menus just to switch audio devices, grab recent downloads, or check system and prayer alerts.",
+    solution: "Built Yovy Island (Yovy-nav): a sleek, reactive glass capsule docked at the top of Windows that consolidates Yovy Player (media & volume hub), File shelf, Downloads, App launcher, Prayer times, Weather & system telemetry, and Bluetooth controls.",
+    business_impact: [
+      "Unified 7 daily Windows utilities (Music, Companion, Apps, File shelf, Downloads, Prayer times, Weather & system) into one glass capsule",
+      "Instant media playback, volume control, and Bluetooth peripheral switching without leaving the active window",
+      "Ultra-low CPU and memory footprint with GPU-accelerated acrylic glassmorphism"
+    ],
+    tech_stack: ["Windows Desktop UI", "Audio/Bluetooth APIs", "TypeScript", "Tailwind CSS", "Win32 / CoreAudio"],
+    github_url: "https://github.com/youssef-113/Yovy-nav",
+    image_url: "/images/projects/yovy-island.jpg",
+    architecture_summary: "System Tray / Overlay Capsule -> Bluetooth, Media, File Shelf & OS Event Hooks -> Real-Time Controls",
+    architecture_flow: [
+      { label: "Top-Screen Glass Capsule", subsystem: "HUD Interface", description: "Floating acrylic blur capsule hosting Music, Companion, Apps, File shelf, Downloads, Prayer times & Weather", tech: "Desktop Glass UI" },
+      { label: "OS, Bluetooth & Media Hooks", subsystem: "Windows Bridge", description: "System listeners for CoreAudio media transport, Bluetooth peripherals, Downloads folder & Prayer/Weather feeds", tech: "Win32 / CoreAudio APIs" },
+      { label: "Real-Time Controls", subsystem: "Control Dispatcher", description: "Instant track scrubbing, volume control, drag-and-drop file shelf, and quick app launching", tech: "Event Dispatcher" }
+    ]
+  }
+];
+
+export const COPILOT_KNOWLEDGE = {
+  profile: {
+    name: "Youssef Bassiouny (Youssef Bassiony Abdallah)",
+    title: "Generative AI Engineer & Full-Stack Systems Builder",
+    headline: "Building production multi-tenant SaaS platforms, RAG & multi-agent AI pipelines, and enterprise automation systems.",
+    location: "Nasr City, Cairo, Egypt",
+    phone: "+20 100 172 5166",
+    whatsapp: "+201001725166",
+    whatsapp_link: "https://wa.me/201001725166?text=Hi%20Youssef%2C%20I%20just%20viewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project%20or%20opportunity.",
+    email: "youssefbassiony113@gmail.com",
+    github: "https://github.com/youssef-113",
+    education: "Cairo University — B.Sc. in Computer Science (Faculty of Science) + Digital Egypt Pioneers Initiative (DEPI) Data Science & AI Graduate"
+  },
+  skills: {
+    genai_rag: ["LangGraph", "ChromaDB", "FAISS", "Llama 3.3", "Groq API", "Multi-Agent Consensus", "OCR & Arabic NLP", "HuggingFace", "Prompt Engineering"],
+    fullstack: ["Next.js", "React 19", "TypeScript", "FastAPI", "Python", "Tailwind CSS v4", "PostgreSQL", "Node.js", "REST APIs", "Prisma", "Docker"],
+    data_science: ["Python (pandas, scikit-learn, PyTorch)", "Power BI & DAX", "Time Series Forecasting", "SQL Data Modeling", "Streamlit"]
+  },
+  flagships: [
+    { name: "Genesis CRM", live: "https://crm-markting-genesis.vercel.app/", role: "Enterprise multi-tenant CRM with RTL Arabic/English, 7-role RBAC, workflow engine, AI copilot" },
+    { name: "ACEB", role: "AI Cybercrime Evidence Builder: OCR, Arabic NLP, Law 175/2018 RAG retrieval, LangGraph multi-agent verification, legal PDF generation" },
+    { name: "GenPOS", live: "https://pos-genisis.vercel.app/", role: "Multi-role POS & Kitchen Display System with real-time cashier, kitchen, and manager workflows" },
+    { name: "DocMind", role: "High-speed document & database schema intelligence platform with FAISS and Llama 3.3" },
+    { name: "Yovy Island", role: "Windows desktop dynamic island capsule with real-time Bluetooth & audio controls" }
+  ]
 };
 
 export const EXPERIENCE: Experience[] = [
   {
     id: "1",
-    role: "RTM & Operations Data Analyst",
+    role: "RTM and Operations Data Analyst",
     company: "Outsourcing Skill",
-    period: "June 2026 – Present",
+    period: "Jun 2026 – Present",
     type: "work",
     description: [
-      "Monitor and optimize real-time outbound campaign performance using VICIdial, ensuring operational efficiency, SLA compliance, and workforce productivity.",
-      "Build automated dashboards and operational reports with Power BI, Excel, SQL, and Python to monitor sales, QA, revenue, approvals, and performance KPIs.",
-      "Analyze CRM and call center data to identify performance trends, improve campaign efficiency, and support strategic decision-making.",
-      "Develop KPI frameworks, forecasting models, and operational analytics for lead conversion, sales performance, payment tracking, and team productivity.",
-      "Collaborate with operations, quality assurance, and management teams to improve campaign performance through data-driven insights and process optimization."
+      "Monitor operational performance across VICIdial outbound campaigns using Python, SQL, Excel, and Power BI dashboards, ensuring Service Level Agreement (SLA) compliance and real-time adherence.",
+      "Design KPI frameworks and automated reporting pipelines covering sales conversion, approval rates, QA scores, and agent productivity; reduced manual reporting time and improved reporting accuracy for Operations Managers.",
+      "Build interactive Business Intelligence (BI) dashboards for executive management tracking leads, transfers, sales, revenue, quality, and agent performance; support workforce planning and operational forecasting through trend and performance analysis."
     ]
   },
   {

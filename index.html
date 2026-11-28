@@ -4,11 +4,36 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/jpeg" href="/images/website-logo.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio of Youssef Bassiouny — machine learning, data science, and full-stack projects." />
-    <title>Youssef Bassiouny | Data Scientist & ML Engineer</title>
+    
+    <!-- Primary SEO Metadata -->
+    <title>Youssef Bassiouny | Generative AI Engineer & Full-Stack Systems Builder</title>
+    <meta name="description" content="Production multi-tenant SaaS platforms, LangGraph & RAG pipelines, and enterprise automation systems." />
+    <meta name="keywords" content="Youssef Bassiouny, Generative AI Engineer, Full-Stack Systems Builder, AI Agents, LangGraph, RAG, FastAPI, Next.js, Genesis CRM, ACEB, GenPOS, DocMind, Cairo University, DEPI, Machine Learning, Python, TypeScript, PostgreSQL" />
+    <meta name="author" content="Youssef Bassiouny" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://youssef-bassiouny-portfolio.vercel.app/" />
+
+    <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://youssef-bassiouny-portfolio.vercel.app/" />
+    <meta property="og:title" content="Youssef Bassiouny | Generative AI Engineer & Full-Stack Systems Builder" />
+    <meta property="og:description" content="Production multi-tenant SaaS platforms, LangGraph & RAG pipelines, and enterprise automation systems." />
+    <meta property="og:image" content="https://youssef-bassiouny-portfolio.vercel.app/og-image.png" />
+    <meta property="og:site_name" content="Youssef Bassiouny Portfolio" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://youssef-bassiouny-portfolio.vercel.app/" />
+    <meta name="twitter:title" content="Youssef Bassiouny | Generative AI Engineer & Full-Stack Systems Builder" />
+    <meta name="twitter:description" content="Production multi-tenant SaaS platforms, LangGraph & RAG pipelines, and enterprise automation systems." />
+    <meta name="twitter:image" content="https://youssef-bassiouny-portfolio.vercel.app/og-image.png" />
+
+    <!-- Fonts: Plus Jakarta Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS with Custom Dark-Mode Theme -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
     <script>
@@ -17,37 +42,47 @@
         theme: {
           extend: {
             fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-              display: ['Poppins', 'sans-serif'],
+              sans: ['Plus Jakarta Sans', 'sans-serif'],
+              display: ['Plus Jakarta Sans', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
             },
             colors: {
-              primary: '#6EE7B7', // Mint
-              secondary: '#60A5FA', // Blue
+              primary: '#06B6D4', // Electric Cyan
+              'primary-bright': '#22D3EE',
+              secondary: '#8B5CF6', // Violet
+              emerald: {
+                DEFAULT: '#10B981',
+                wa: '#25D366', // WhatsApp Brand Emerald
+              },
               dark: {
-                bg: '#0b0f14',
-                card: '#0f1720',
-                border: '#1e293b'
+                bg: '#070B14',      // Deep Navy Base
+                card: '#0B1120',    // Elevated Glass Surface Base
+                border: 'rgba(255, 255, 255, 0.08)',
+                hover: 'rgba(255, 255, 255, 0.12)'
+              },
+              text: {
+                heading: '#F8FAFC',
+                body: '#94A3B8',
+                muted: '#64748B'
               }
             },
             animation: {
-              'blob': 'blob 7s infinite',
-              'fade-in': 'fadeIn 0.5s ease-out forwards',
-              'slide-up': 'slideUp 0.5s ease-out forwards',
+              'fade-in': 'fadeIn 0.2s ease-out forwards',
+              'slide-up': 'slideUp 0.25s ease-out forwards',
+              'shimmer': 'shimmer 1.8s infinite linear',
             },
             keyframes: {
-              blob: {
-                '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-                '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-                '100%': { transform: 'translate(0px, 0px) scale(1)' },
-              },
               fadeIn: {
                 '0%': { opacity: '0' },
                 '100%': { opacity: '1' },
               },
               slideUp: {
-                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
                 '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              shimmer: {
+                '0%': { backgroundPosition: '-200% 0' },
+                '100%': { backgroundPosition: '200% 0' },
               }
             }
           }
@@ -58,33 +93,61 @@
       /* Custom Scrollbar */
       ::-webkit-scrollbar {
         width: 8px;
+        height: 8px;
       }
       ::-webkit-scrollbar-track {
-        background: transparent;
+        background: #070B14;
       }
       ::-webkit-scrollbar-thumb {
-        background: rgba(0, 0, 0, 0.2);
+        background: rgba(255, 255, 255, 0.16);
         border-radius: 4px;
       }
-      .dark ::-webkit-scrollbar-thumb {
-        background: rgba(255, 255, 255, 0.2);
-      }
       ::-webkit-scrollbar-thumb:hover {
-        background: #6EE7B7;
+        background: #06B6D4;
+      }
+
+      /* Base Canvas & 3-Tier Contrast */
+      body {
+        background-color: #070B14;
+        color: #94A3B8;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
       }
       
-      /* Glassmorphism Utilities */
-      .glass {
-        background: rgba(15, 23, 32, 0.6);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.05);
+      h1, h2, h3, h4, h5, h6 {
+        color: #F8FAFC;
       }
-      .glass-light {
-        background: rgba(255, 255, 255, 0.7);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(0, 0, 0, 0.05);
+
+      /* Lightweight Glassmorphism Design System (GPU-friendly over canvas) */
+      .glass {
+        background: rgba(11, 17, 32, 0.86);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+      .glass-card {
+        background: rgba(11, 17, 32, 0.86);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        transition: border-color 200ms ease-out, background-color 200ms ease-out, transform 200ms ease-out;
+      }
+      .glass-card:hover {
+        border-color: rgba(6, 182, 212, 0.35);
+      }
+
+      .glass-elevated {
+        background: rgba(11, 17, 32, 0.94);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      /* Shimmer Skeleton for Zero CLS */
+      .skeleton-shimmer {
+        background: linear-gradient(90deg, rgba(11, 17, 32, 0.9) 25%, rgba(30, 41, 59, 0.55) 50%, rgba(11, 17, 32, 0.9) 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.8s infinite linear;
       }
 
       /* Ensure particles sit behind everything */
@@ -94,12 +157,25 @@
         left: 0;
         width: 100%;
         height: 100%;
-        z-index: -1;
+        z-index: 0;
         background: transparent;
         pointer-events: none;
       }
+
+      /* Accessibility: Respect Reduced Motion */
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+        .animate-ping, .animate-pulse, .animate-bounce, .animate-spin {
+          animation: none !important;
+        }
+      }
     </style>
-  <script type="importmap">
+    <script type="importmap">
 {
   "imports": {
     "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.6",
@@ -110,10 +186,29 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/index.css">
-</head>
-  <body class="bg-white dark:bg-dark-bg text-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen overflow-x-hidden">
+    <link rel="stylesheet" href="/index.css">
+  </head>
+  <body class="bg-[#070B14] text-[#94A3B8] min-h-screen overflow-x-hidden selection:bg-cyan-500/30 selection:text-cyan-200 antialiased">
+    <!-- Accessible Pre-rendered Fallback for Search Crawlers & Social Bots -->
+    <noscript>
+      <header style="padding: 24px; text-align: center; border-bottom: 1px solid #1e293b;">
+        <h1>Youssef Bassiouny — Generative AI Engineer & Full-Stack Systems Builder</h1>
+        <p>Production multi-tenant SaaS platforms, LangGraph & RAG pipelines, and enterprise automation systems.</p>
+        <p>Location: Cairo, Egypt | WhatsApp: +201001725166 | Email: youssefbassiony113@gmail.com | GitHub: github.com/youssef-113</p>
+      </header>
+      <main style="padding: 24px; max-width: 900px; margin: 0 auto;">
+        <h2>Flagship Projects</h2>
+        <ul>
+          <li><strong>Genesis CRM</strong>: Enterprise multi-tenant CRM with bilingual Arabic/English RTL UX, pipeline deal-rotting alerts, visual workflow automation builder, and AI assistant copilot. Live: https://crm-markting-genesis.vercel.app/landing</li>
+          <li><strong>ACEB (AI Cybercrime Evidence Builder)</strong>: Legal evidence analysis platform featuring OCR, Arabic NLP, Egyptian Law 175/2018 RAG retrieval, multi-agent verification, and automated legal report PDF generation.</li>
+          <li><strong>GenPOS</strong>: Multi-role Point-of-Sale and Kitchen Display System supporting real-time Cashier, Kitchen Staff, Store Manager, and Administrator workflows. Live: https://genpos.vercel.app/</li>
+          <li><strong>DocMind</strong>: High-speed document and database schema intelligence platform capable of querying PDFs, spreadsheets, and SQL schemas via semantic search.</li>
+          <li><strong>Yovy Island</strong>: Native-feel Windows desktop utility capsule providing quick Bluetooth device control and an interactive audio hub.</li>
+        </ul>
+      </main>
+    </noscript>
+
     <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>

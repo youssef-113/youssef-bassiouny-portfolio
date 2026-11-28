@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { SKILLS, INTERNSHIPS } from '../constants';
+import { INTERNSHIPS } from '../constants';
 import { Briefcase, Calendar, Code, MapPin, User } from 'lucide-react';
+import CapabilityMatrix from '../components/CapabilityMatrix';
 
 const Skills: React.FC = () => {
   // Typing animation state
@@ -120,43 +121,16 @@ const Skills: React.FC = () => {
           </div>
         </section>
 
-        {/* Technical Skills Section */}
+        {/* Technical Skills Section — Categorized Capability Matrix */}
         <section className="mb-16 md:mb-20">
-          <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">Technical Skills</h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-10 text-base md:text-lg">
-            My technical toolkit, categorized by domain expertise.
+          <h2 className="text-3xl md:text-4xl font-bold text-[#F8FAFC] tracking-tight mb-3">
+            Capability Matrix
+          </h2>
+          <p className="text-[#94A3B8] mb-10 text-base md:text-lg max-w-[65ch] leading-[1.6]">
+            Production engineering stack categorized across GenAI &amp; RAG, Full-Stack Systems, and Data &amp; DevOps.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-            {SKILLS.map((category, idx) => (
-              <div
-                key={category.name}
-                className="bg-white dark:bg-dark-card p-6 md:p-8 rounded-2xl border border-gray-200 dark:border-dark-border animate-slide-up hover:border-primary/50 transition-all duration-300 hover:shadow-xl"
-                style={{ animationDelay: `${idx * 100}ms` }}
-              >
-                <h3 className="text-lg md:text-xl font-bold mb-6 text-primary border-b border-gray-100 dark:border-gray-800 pb-2">
-                  {category.name}
-                </h3>
-
-                <div className="space-y-5 md:space-y-6">
-                  {category.skills.map((skill) => (
-                    <div key={skill.name}>
-                      <div className="flex justify-between mb-1.5">
-                        <span className="text-sm font-medium text-gray-700 dark:text-gray-200">{skill.name}</span>
-                        <span className="text-xs text-gray-500 font-mono">{skill.level}%</span>
-                      </div>
-                      <div className="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
-                        <div
-                          className="bg-gradient-to-r from-primary to-secondary h-2 rounded-full transition-all duration-1000 ease-out"
-                          style={{ width: `${skill.level}%` }}
-                        ></div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+          <CapabilityMatrix />
         </section>
 
         {/* What I Can Do Section */}

@@ -1,3 +1,28 @@
+export interface ArchitectureStep {
+  label: string;
+  subsystem?: string;
+  description?: string;
+  tech?: string;
+}
+
+export interface FlagshipCaseStudy {
+  id: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  problem: string;
+  solution: string;
+  business_impact: string[];
+  tech_stack: string[];
+  live_url?: string;
+  embeddable?: boolean;
+  github_url?: string;
+  video_url?: string;
+  image_url: string;
+  architecture_flow: ArchitectureStep[];
+  architecture_summary: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -10,6 +35,7 @@ export interface Project {
   thumbnail_url: string;
   gallery_images?: string[]; // For projects with multiple screenshots (e.g., Power BI dashboarData science)
   live_url?: string;
+  embeddable?: boolean;
   github_url?: string;
   notebook_url?: string;
   presentation_url?: string;
