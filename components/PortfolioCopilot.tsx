@@ -59,7 +59,7 @@ He typically replies within **1-2 hours** on WhatsApp Business (+20 100 172 5166
 
 1. **Genesis CRM** (Live: crm-markting-genesis.vercel.app/landing):
    • Multi-tenant enterprise customer & marketing OS
-   • Bilingual Arabic/English RTL UX, 7-role RBAC, visual workflow automation builder, deal-rotting alerts, and AI copilot.
+   • Bilingual Arabic/English RTL UX, 7-role RBAC, visual workflow automation builder, deal-rotting alerts, and AI .
    • Stack: Next.js, TypeScript, Tailwind v4, PostgreSQL.
 
 2. **ACEB (AI Cybercrime Evidence Builder)**:
@@ -157,7 +157,7 @@ export const PortfolioCopilot: React.FC<PortfolioCopilotProps> = ({
               <Bot size={15} />
             </div>
             <span className="text-xs font-mono font-semibold tracking-tight text-cyan-200">
-              AI Copilot
+              AI 
             </span>
             <span className="hidden md:inline text-[11px] font-mono text-gray-400">
               [Ask about stack]

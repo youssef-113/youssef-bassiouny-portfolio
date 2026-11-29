@@ -159,25 +159,25 @@ export const FLAGSHIP_PROJECTS: FlagshipCaseStudy[] = [
     subtitle: "Enterprise Multi-Tenant Customer & Marketing Operating System",
     summary: "Enterprise multi-tenant CRM with dark/light semantic tokens, bilingual Arabic/English RTL UX, PDF quote generation, pipeline deal-rotting alerts, visual workflow automation builder, and AI assistant copilot.",
     problem: "Large organizations lose revenue through fragmented lead pipelines, missed follow-ups, and disconnected sales tools lacking multi-tenant security, localized Arabic/English workflows, and automated deal escalation.",
-    solution: "Engineered an enterprise-grade multi-tenant CRM with 7-role granular RBAC, automated deal-rotting alerts, visual drag-and-drop workflow automation, bilingual RTL/LTR layout, and an integrated AI copilot.",
+    solution: "Engineered an enterprise-grade multi-tenant CRM with 7-role granular RBAC, automated deal-rotting alerts, visual drag-and-drop workflow automation, bilingual RTL/LTR layout, and an integrated AI .",
     business_impact: [
       "Saved 45% of sales rep time through automated email workflows & deal-rotting alerts",
       "Enabled frictionless bilingual operations with zero-compromise Arabic/English RTL UI",
       "Unified multi-subsidiary enterprise pipelines with 7-role access control & PDF quoting",
-      "Delivered instant AI copilot intelligence for automated deal summarization & lead scoring"
+      "Delivered instant AI  intelligence for automated deal summarization & lead scoring"
     ],
-    tech_stack: ["Next.js", "TypeScript", "Tailwind CSS v4", "PostgreSQL", "RBAC", "Workflow Engine", "AI Copilot", "Vercel"],
+    tech_stack: ["Next.js", "TypeScript", "Tailwind CSS v4", "PostgreSQL", "RBAC", "Workflow Engine", "AI ", "Vercel"],
     live_url: "https://crm-markting-genesis.vercel.app/",
     embeddable: true,
     video_url: "/images/gemini_generated_video_fa806867.mp4",
     image_url: "/images/genesis-solutions/genesis-overview.jpg",
-    architecture_summary: "Next.js App (RTL/Theme) -> API & Auth (7-Role RBAC) -> PostgreSQL Multi-Tenant DB + Workflow Engine + AI Copilot",
+    architecture_summary: "Next.js App (RTL/Theme) -> API & Auth (7-Role RBAC) -> PostgreSQL Multi-Tenant DB + Workflow Engine + AI ",
     architecture_flow: [
       { label: "Next.js App (RTL/Theme)", subsystem: "Frontend Layer", description: "Bilingual Arabic/English RTL/LTR UX, dark/light semantic design tokens, responsive layout", tech: "Next.js + Tailwind v4" },
       { label: "API & Auth (7-Role RBAC)", subsystem: "Security Gateway", description: "7-Role granular permissions, JWT session management, tenant isolation filters", tech: "TypeScript + REST API" },
       { label: "PostgreSQL Multi-Tenant DB", subsystem: "Persistence Layer", description: "Tenant-partitioned relational models for leads, deals, quotes, and audit logs", tech: "PostgreSQL" },
       { label: "Workflow Engine", subsystem: "Automation Core", description: "Visual trigger execution, automated deal-rotting escalation, background event scheduler", tech: "Async Worker Engine" },
-      { label: "AI Copilot", subsystem: "Intelligence Layer", description: "Deal velocity forecasting, automated quote drafting, and lead score reasoning", tech: "LLM + RAG" }
+      { label: "AI ", subsystem: "Intelligence Layer", description: "Deal velocity forecasting, automated quote drafting, and lead score reasoning", tech: "LLM + RAG" }
     ]
   },
   {
@@ -300,7 +300,7 @@ export const COPILOT_KNOWLEDGE = {
     data_science: ["Python (pandas, scikit-learn, PyTorch)", "Power BI & DAX", "Time Series Forecasting", "SQL Data Modeling", "Streamlit"]
   },
   flagships: [
-    { name: "Genesis CRM", live: "https://crm-markting-genesis.vercel.app/", role: "Enterprise multi-tenant CRM with RTL Arabic/English, 7-role RBAC, workflow engine, AI copilot" },
+    { name: "Genesis CRM", live: "https://crm-markting-genesis.vercel.app/", role: "Enterprise multi-tenant CRM with RTL Arabic/English, 7-role RBAC, workflow engine, AI " },
     { name: "ACEB", role: "AI Cybercrime Evidence Builder: OCR, Arabic NLP, Law 175/2018 RAG retrieval, LangGraph multi-agent verification, legal PDF generation" },
     { name: "GenPOS", live: "https://pos-genisis.vercel.app/", role: "Multi-role POS & Kitchen Display System with real-time cashier, kitchen, and manager workflows" },
     { name: "DocMind", role: "High-speed document & database schema intelligence platform with FAISS and Llama 3.3" },
@@ -1321,7 +1321,7 @@ export const PROJECTS: Project[] = [
       "Architected high-performance full-stack web application with Next.js, React, and TypeScript optimized for high-density enterprise workflows",
       "Implemented comprehensive lead lifecycle pipeline with real-time stage progression across New, Qualified, Negotiation, and Closed deals",
       "Engineered marketing campaign attribution suite tracking conversion funnels, engagement rates, and ROI per acquisition channel",
-      "Integrated autonomous AI copilot agents for automated customer insights, lead scoring analysis, and smart response generation",
+      "Integrated autonomous AI  agents for automated customer insights, lead scoring analysis, and smart response generation",
       "Developed responsive neon-cybernetic UI with custom dark mode, glassmorphic HUD elements, and fluid micro-interactions",
       "Embedded interactive HD video walkthrough showcasing end-to-end platform workflows from lead acquisition to pipeline analytics",
       "Deployed production-grade web application on Vercel with automated CI/CD pipeline, edge optimization, and instant global delivery"
@@ -1332,7 +1332,7 @@ export const PROJECTS: Project[] = [
       "Eliminated manual spreadsheet tracking across teams with automated stage triggers and centralized account histories",
       "Delivered an interactive, production-ready enterprise showcase for B2B client presentations and investor demos"
     ],
-    tech_stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL", "Prisma", "REST APIs", "AI Copilot", "Vercel"],
+    tech_stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL", "Prisma", "REST APIs", "AI ", "Vercel"],
     thumbnail_url: "/images/genesis-solutions/genesis-overview.jpg",
     gallery_images: [
       "/images/genesis-solutions/genesis-overview.jpg",
@@ -1350,7 +1350,7 @@ export const PROJECTS: Project[] = [
     id: "p25",
     title: "AXPERT CRM — Enterprise Operator & Executive Intelligence",
     short_description: "Full-stack executive CRM and command center managing $1.9M MTD company revenue, 238 active agents, SLA escalation triage, and automated compliance risk detection.",
-    long_description: "AXPERT Enterprise CRM is an executive command and operational intelligence platform engineered for enterprise contact centers and large-scale sales organizations. Built with an ultra-responsive dark neo-cybernetic dashboard, it provides C-level executives (such as Chief Executive Officer) and operational directors with real-time oversight of financial health ($1.9M MTD Revenue with +7.6% growth), workforce capacity (238 Active Agents), and quality benchmarks (Company Quality Score 88). The platform features deep SLA escalation triage with precise age tracking (67h, 63h, 34h, 30h) for critical security risks like repeated PII access anomalies and compliance script deviations, multi-period trend modeling (7D / 30D / 90D Company Revenue vs. Open Escalations), multi-format data export (CSV, Excel, PDF), and embedded dual AI Copilots (Gemini & Claude engines).",
+    long_description: "AXPERT Enterprise CRM is an executive command and operational intelligence platform engineered for enterprise contact centers and large-scale sales organizations. Built with an ultra-responsive dark neo-cybernetic dashboard, it provides C-level executives (such as Chief Executive Officer) and operational directors with real-time oversight of financial health ($1.9M MTD Revenue with +7.6% growth), workforce capacity (238 Active Agents), and quality benchmarks (Company Quality Score 88). The platform features deep SLA escalation triage with precise age tracking (67h, 63h, 34h, 30h) for critical security risks like repeated PII access anomalies and compliance script deviations, multi-period trend modeling (7D / 30D / 90D Company Revenue vs. Open Escalations), multi-format data export (CSV, Excel, PDF), and embedded dual AI s (Gemini & Claude engines).",
     problem_solved: "High-velocity enterprise organizations and customer contact centers face critical blind spots between financial performance and frontline operational risks. Incidents such as repeated unauthorized PII data access, script deviations, or unresolved customer escalations frequently stay buried in frontline logs until SLAs are breached or compliance audits fail. AXPERT CRM bridges this gap by unifying real-time revenue telemetry, agent quality benchmarks, proactive SLA breach prevention, and audit-level compliance tracking into a single, cohesive executive portal.",
     technical_highlights: [
       "Designed high-density Executive Dashboard featuring live KPI telemetry ($1.9M MTD Revenue, 238 Active Agents, 21 Open Escalations, 88 Quality Score) with trend sparklines",
@@ -1368,7 +1368,7 @@ export const PROJECTS: Project[] = [
       "Mitigated regulatory and compliance exposure through immediate flagging of sensitive PII access anomalies",
       "Reduced executive reporting turnaround from days to instant one-click multi-format exports (CSV, Excel, PDF)"
     ],
-    tech_stack: ["React", "TypeScript", "Tailwind CSS", "Next.js", "Node.js", "PostgreSQL", "Recharts", "Data Export Engine", "RBAC", "AI Copilot"],
+    tech_stack: ["React", "TypeScript", "Tailwind CSS", "Next.js", "Node.js", "PostgreSQL", "Recharts", "Data Export Engine", "RBAC", "AI "],
     thumbnail_url: "/images/axpert-crm/axpert-dashboard.png",
     gallery_images: [
       "/images/axpert-crm/axpert-dashboard.png",

@@ -237,7 +237,7 @@ export const Home: React.FC<HomeProps> = ({
                   className="min-h-[44px] inline-flex items-center gap-1.5 text-[#22D3EE] hover:text-[#F8FAFC] transition-colors duration-150"
                 >
                   <Bot size={14} />
-                  <span>Ask AI Copilot</span>
+                  <span>Talk to me  </span>
                 </button>
               )}
               {onOpenPalette && (
